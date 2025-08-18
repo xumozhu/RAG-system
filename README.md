@@ -86,7 +86,8 @@ or open it directly in VS Code with the Jupyter extension.
      If you don’t set the env var, the notebook will ask you:  
      ```
      Please enter your Hugging Face API Token:
-      ```
+     ```
+
 ## 📂 Sample docs
 
  - This demo reads files from `./docs_sample/` (already included with `intro.txt`, `faq.txt`).  
@@ -122,6 +123,12 @@ Sample docs included in (`docs_sample/`):
 - **Retrieved Doc:** (`Sample Document.pdf`)
 - **Answer:** That everyone can benefit from shifting food and beverage choices to support healthy dietary patterns.
 
+## 📸 Demo
+
+Here is a sample run of the RAG system:
+
+![Demo screenshot](assets/demo.png)
+
 ## 📂 Repository Structure
 
 ```text
@@ -132,7 +139,6 @@ RAG-system/
 │   └── faq.pdf
 └── README.md           # Project description (this file)
 ```
-
 
 ## 🎓 Why this project matters
 
@@ -146,6 +152,11 @@ RAG-system/
   Data ingestion → Embedding & Indexing → Retrieval → Generation  
 
 - Example of adapting an **internship project** into a **safe open-source portfolio project**
+
+## 🔮 Future Improvements
+- Add a web UI for easier interaction
+- Support larger datasets
+- Optimize retrieval with FAISS-GPU
 
 ## 📬 Contact
 - **Author:** Xumo Zhu
