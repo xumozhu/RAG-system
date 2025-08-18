@@ -1,0 +1,11 @@
+torch
+torchvision
+torchaudio
+transformers
+huggingface_hub
+sentence-transformers
+faiss-cpu
+PyMuPDF
+numpy
+pandas
+scikit-learn
