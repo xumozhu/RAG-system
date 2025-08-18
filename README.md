@@ -1,3 +1,6 @@
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/xumozhu/RAG-system/blob/main/RAG_demo.ipynb)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 # 📖 RAG-system
 
 This repository contains a demo implementation of a **Retrieval-Augmented Generation (RAG) system**.  
