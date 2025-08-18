@@ -26,7 +26,7 @@ Click the badge below to open in Colab:
 
 ---
 
-### 💻 Option 2: Run locally
+### ▶️  Option 2: Run locally
 
 1. **Clone the repository**
    ```bash
@@ -34,7 +34,12 @@ Click the badge below to open in Colab:
    cd RAG-system
 
 2. **Install dependencies**
+- Preferred (one command):
    ```bash
+    pip install -r requirements.txt
+
+- Or minimal manual install:
+    ```bash
     pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu121
     pip install PyMuPDF
     pip install sentence-transformers
@@ -42,10 +47,72 @@ Click the badge below to open in Colab:
     pip install transformers
 These are the main packages required to run the notebook. Tested with Python 3.10.
 
-5. **Run the notebook**
+3. **Set your Hugging Face token (two options)**
+- Option A: Environment variable:
+  - macOS/Linux:
+    ```bash
+    export HF_TOKEN=your_token_here
+  - Windows (PowerShell):
+    ```powershell
+    setx HF_TOKEN "your_token_here"
+  Restart the terminal after running setx.
+- Option B: Input at runtime:
+  If you don’t set the env var, the notebook will ask you to paste the token when it runs.
+
+4. **Run the notebook**
    ```bash
    jupyter notebook RAG_demo.ipynb
 or open it directly in VS Code with the Jupyter extension.
+
+## 🔑 Get a Hugging Face API Token
+
+1. Go to Hugging Face → Settings → Access Tokens:  
+   👉 https://huggingface.co/settings/tokens  
+
+2. Click **New token**, choose **Read** access, and copy the token.  
+
+3. Use it in one of two ways:
+   - **Option A: Environment variable**  
+     ```bash
+     # macOS / Linux
+     export HF_TOKEN=your_token_here
+
+     # Windows (PowerShell)
+     setx HF_TOKEN "your_token_here"
+     ```
+     Restart the terminal after running `setx`.
+
+   - **Option B: Paste at runtime**  
+     If you don’t set the env var, the notebook will ask you:  
+     ```
+     Please enter your Hugging Face API Token:
+      ```
+## 📂 Sample docs
+
+ - This demo reads files from `./docs_sample/` (already included with `intro.txt`, `faq.txt`).  
+ - To try your own docs, just drop `.pdf` files into `./docs_sample/` and re-run.  
+      
+      ---
+      
+      > 💡 In the notebook, we add a setup cell at the very top:  
+      > - Login to **Hugging Face** (via env var or manual input)  
+      > - Auto-scan all files in `docs_sample/`
+      
+      ```python
+      # ---- Setup (safe) ----
+      import os, glob
+      from huggingface_hub import login
+      
+      # Get Hugging Face token (from env or user input)
+      HF_TOKEN = os.getenv("HF_TOKEN")
+      if HF_TOKEN is None:
+          HF_TOKEN = input("Please enter your Hugging Face API Token: ")
+      
+      login(token=HF_TOKEN)
+      
+      # Collect all sample docs
+      doc_files = glob.glob("./docs_sample/*")
+      print("Loaded docs:", doc_files)
 
 ## 📊 Example
 
